@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kimetsu RP — Demon Slayer Corps</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Noto+Serif+JP:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --crimson: #8b0000;
+        --blood: #c0272d;
+        --ember: #e8521a;
+        --gold: #c9a84c;
+        --pale-gold: #f2d98a;
+        --ash: #1a1410;
+        --charcoal: #0d0a08;
+        --smoke: #2a2218;
+        --parchment: #f5edd6;
+        --fog: #8a7e6e;
+        --white: #faf6ee;
+        --teal: #1b7a6c;
+        --deep-teal: #0d4f45;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--charcoal);
+        color: var(--white);
+        font-family: "IM Fell English", serif;
+        overflow-x: hidden;
+      }
+
+      /* ── Noise texture overlay ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 1000;
+        opacity: 0.5;
+      }
+
+      /* ─── HERO ─────────────────────────────────────── */
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 120% 80% at 50% 100%,
+            rgba(139, 0, 0, 0.35) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 20% 10%,
+            rgba(201, 168, 76, 0.08) 0%,
+            transparent 50%
+          ),
+          linear-gradient(170deg, #0d0a08 0%, #1a1410 40%, #0a0806 100%);
+      }
+
+      /* Animated flame particles */
+      .flames {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 300px;
+        overflow: hidden;
+      }
+      .flame {
+        position: absolute;
+        bottom: -20px;
+        width: 3px;
+        border-radius: 50% 50% 20% 20%;
+        animation: flicker linear infinite;
+        opacity: 0;
+      }
+      @keyframes flicker {
+        0% {
+          transform: translateY(0) scaleX(1);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(-160px) scaleX(0.7) rotate(3deg);
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-300px) scaleX(0.3) rotate(-5deg);
+          opacity: 0;
+        }
+      }
+
+      /* Japanese characters floating */
+      .kanji-float {
+        position: absolute;
+        font-family: "Noto Serif JP", serif;
+        font-size: 6rem;
+        font-weight: 700;
+        color: rgba(139, 0, 0, 0.06);
+        pointer-events: none;
+        animation: drift linear infinite;
+        white-space: nowrap;
+      }
+      @keyframes drift {
+        0% {
+          transform: translateY(0) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-100vh) rotate(15deg);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .corps-seal {
+        width: 100px;
+        height: 100px;
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        font-size: 2.5rem;
+        position: relative;
+        box-shadow:
+          0 0 30px rgba(201, 168, 76, 0.3),
+          inset 0 0 20px rgba(139, 0, 0, 0.2);
+        animation: sealPulse 4s ease-in-out infinite;
+      }
+      @keyframes sealPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 30px rgba(201, 168, 76, 0.3),
+            inset 0 0 20px rgba(139, 0, 0, 0.2);
+        }
+        50% {
+          box-shadow:
+            0 0 60px rgba(201, 168, 76, 0.5),
+            inset 0 0 30px rgba(139, 0, 0, 0.3);
+        }
+      }
+      .corps-seal::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border: 1px solid rgba(201, 168, 76, 0.4);
+        border-radius: 50%;
+      }
+
+      .hero-kana {
+        font-family: "Noto Serif JP", serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.5em;
+        color: var(--gold);
+        margin-bottom: 0.8rem;
+        opacity: 0.8;
+      }
+
+      .hero-title {
+        font-family: "Cinzel Decorative", cursive;
+        font-size: clamp(2.2rem, 6vw, 4.5rem);
+        font-weight: 900;
+        line-height: 1.1;
+        background: linear-gradient(
+          135deg,
+          var(--pale-gold) 0%,
+          var(--gold) 40%,
+          var(--ember) 80%,
+          var(--blood) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.4rem;
+        filter: drop-shadow(0 0 20px rgba(201, 168, 76, 0.3));
+      }
+
+      .hero-subtitle {
+        font-family: "Cinzel", serif;
+        font-size: clamp(0.7rem, 1.5vw, 1rem);
+        letter-spacing: 0.4em;
+        color: var(--fog);
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+      }
+
+      .hero-divider {
+        width: 200px;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 0 auto 1.8rem;
+      }
+
+      .hero-desc {
+        max-width: 480px;
+        margin: 0 auto 3rem;
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: var(--parchment);
+        opacity: 0.8;
+        font-style: italic;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        font-family: "Cinzel", serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        padding: 0.85rem 2rem;
+        border: 1px solid;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .btn:hover::before {
+        opacity: 1;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--crimson), var(--blood));
+        border-color: var(--blood);
+        color: var(--pale-gold);
+        box-shadow: 0 4px 20px rgba(192, 39, 45, 0.3);
+      }
+      .btn-primary::before {
+        background: linear-gradient(135deg, var(--blood), var(--ember));
+      }
+      .btn-primary:hover {
+        box-shadow: 0 8px 30px rgba(192, 39, 45, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .btn-secondary::before {
+        background: rgba(201, 168, 76, 0.1);
+      }
+      .btn-secondary:hover {
+        color: var(--pale-gold);
+        transform: translateY(-2px);
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--fog);
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        font-family: "Cinzel", serif;
+        animation: bounce 2s ease-in-out infinite;
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(8px);
+        }
+      }
+
+      /* ─── NAV ──────────────────────────────────────── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 3rem;
+        background: rgba(13, 10, 8, 0.85);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        transition: all 0.3s;
+      }
+
+      .nav-logo {
+        font-family: "Cinzel Decorative", cursive;
+        font-size: 1rem;
+        background: linear-gradient(135deg, var(--pale-gold), var(--ember));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: "Cinzel", serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--fog);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+
+      .nav-badge {
+        font-family: "Cinzel", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        padding: 0.3rem 0.8rem;
+        border: 1px solid rgba(201, 168, 76, 0.4);
+        color: var(--gold);
+      }
+
+      /* ─── SECTIONS ─────────────────────────────────── */
+      section {
+        padding: 6rem 2rem;
+        position: relative;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-kana {
+        font-family: "Noto Serif JP", serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.4em;
+        color: var(--blood);
+        display: block;
+        margin-bottom: 0.8rem;
+      }
+
+      .section-title {
+        font-family: "Cinzel Decorative", cursive;
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        font-weight: 700;
+        color: var(--pale-gold);
+        margin-bottom: 0.5rem;
+      }
+
+      .section-line {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--blood), var(--gold));
+        margin: 1rem auto 0;
+      }
+
+      /* ─── RULES SECTION ─────────────────────────────── */
+      #rules {
+        background:
+          radial-gradient(
+            ellipse 100% 60% at 50% 0%,
+            rgba(139, 0, 0, 0.12) 0%,
+            transparent 60%
+          ),
+          var(--ash);
+      }
+
+      .rules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .rule-card {
+        background: rgba(26, 20, 16, 0.8);
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        padding: 2rem;
+        position: relative;
+        transition: all 0.3s;
+        overflow: hidden;
+      }
+      .rule-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: linear-gradient(180deg, var(--blood), var(--ember));
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .rule-card:hover {
+        border-color: rgba(201, 168, 76, 0.35);
+        transform: translateY(-3px);
+      }
+      .rule-card:hover::before {
+        opacity: 1;
+      }
+
+      .rule-icon {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+      }
+
+      .rule-num {
+        font-family: "Cinzel", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        color: var(--blood);
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+      }
+
+      .rule-title {
+        font-family: "Cinzel", serif;
+        font-size: 1rem;
+        color: var(--gold);
+        margin-bottom: 0.8rem;
+      }
+
+      .rule-desc {
+        font-size: 0.9rem;
+        line-height: 1.8;
+        color: var(--fog);
+        font-style: italic;
+      }
+
+      /* ─── COMMANDS SECTION ──────────────────────────── */
+      #commands {
+        background: var(--charcoal);
+      }
+
+      .cmd-groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .cmd-group {
+        background: rgba(13, 10, 8, 0.9);
+        border: 1px solid rgba(201, 168, 76, 0.12);
+        padding: 2rem;
+      }
+
+      .cmd-group-title {
+        font-family: "Cinzel", serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--ember);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .cmd-item {
+        margin-bottom: 1.2rem;
+      }
+
+      .cmd-name {
+        font-family: "Noto Serif JP", serif;
+        font-size: 0.9rem;
+        color: var(--pale-gold);
+        background: rgba(139, 0, 0, 0.2);
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        margin-bottom: 0.3rem;
+        border-left: 2px solid var(--blood);
+      }
+
+      .cmd-desc {
+        font-size: 0.82rem;
+        color: var(--fog);
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      /* ─── RANKS SECTION ─────────────────────────────── */
+      #ranks {
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 50% 100%,
+            rgba(27, 122, 108, 0.1) 0%,
+            transparent 60%
+          ),
+          var(--ash);
+      }
+
+      .ranks-table-wrap {
+        max-width: 800px;
+        margin: 0 auto;
+        overflow-x: auto;
+      }
+
+      .ranks-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      .ranks-table th {
+        font-family: "Cinzel", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        padding: 0.8rem 1.2rem;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+        text-align: left;
+      }
+
+      .ranks-table td {
+        padding: 0.75rem 1.2rem;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.07);
+        color: var(--parchment);
+        font-style: italic;
+      }
+
+      .ranks-table tr:hover td {
+        background: rgba(201, 168, 76, 0.04);
+      }
+
+      .rank-badge {
+        display: inline-block;
+        font-family: "Cinzel", serif;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid;
+        letter-spacing: 0.1em;
+      }
+      .rank-hashira {
+        border-color: var(--gold);
+        color: var(--pale-gold);
+        background: rgba(201, 168, 76, 0.1);
+      }
+      .rank-high {
+        border-color: var(--ember);
+        color: var(--ember);
+      }
+      .rank-mid {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      .rank-low {
+        border-color: var(--fog);
+        color: var(--fog);
+      }
+
+      /* ─── LEADERBOARD SECTION ───────────────────────── */
+      #leaderboard {
+        background: var(--charcoal);
+        padding-bottom: 8rem;
+      }
+
+      .leaderboard-table-wrap {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .lb-row {
+        display: grid;
+        grid-template-columns: 60px 1fr 140px 100px 100px;
+        align-items: center;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid rgba(201, 168, 76, 0.07);
+        transition: background 0.2s;
+        gap: 1rem;
+      }
+      .lb-row:hover {
+        background: rgba(201, 168, 76, 0.03);
+      }
+
+      .lb-row.header {
+        font-family: "Cinzel", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.8rem;
+      }
+
+      .lb-pos {
+        font-family: "Cinzel", serif;
+        font-size: 1.1rem;
+        color: var(--fog);
+        text-align: center;
+      }
+      .lb-pos.gold-pos {
+        color: var(--pale-gold);
+        font-size: 1.3rem;
+      }
+      .lb-pos.silver-pos {
+        color: #c0c0c0;
+        font-size: 1.2rem;
+      }
+      .lb-pos.bronze-pos {
+        color: #cd7f32;
+        font-size: 1.15rem;
+      }
+
+      .lb-name {
+        font-family: "Cinzel", serif;
+        font-size: 0.95rem;
+        color: var(--parchment);
+      }
+      .lb-name small {
+        display: block;
+        font-family: "IM Fell English", serif;
+        font-size: 0.78rem;
+        color: var(--fog);
+        font-style: italic;
+        margin-top: 0.15rem;
+      }
+
+      .lb-rank {
+        font-size: 0.8rem;
+      }
+      .lb-stat {
+        font-family: "Cinzel", serif;
+        font-size: 0.85rem;
+        color: var(--parchment);
+        text-align: right;
+      }
+
+      .lb-placeholder {
+        text-align: center;
+        padding: 3rem;
+        color: var(--fog);
+        font-style: italic;
+        opacity: 0.6;
+      }
+
+      /* ─── FOOTER ─────────────────────────────────────── */
+      footer {
+        background: var(--ash);
+        border-top: 1px solid rgba(201, 168, 76, 0.15);
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+
+      .footer-logo {
+        font-family: "Cinzel Decorative", cursive;
+        font-size: 1.3rem;
+        background: linear-gradient(135deg, var(--pale-gold), var(--ember));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+      }
+
+      .footer-kana {
+        font-family: "Noto Serif JP", serif;
+        font-size: 2rem;
+        color: rgba(201, 168, 76, 0.15);
+        display: block;
+        margin-bottom: 1rem;
+        letter-spacing: 0.5em;
+      }
+
+      .footer-copy {
+        font-size: 0.8rem;
+        color: var(--fog);
+        font-style: italic;
+      }
+
+      /* ─── RESPONSIVE ─────────────────────────────────── */
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .lb-row {
+          grid-template-columns: 40px 1fr 80px;
+        }
+        .lb-row .lb-stat:last-child,
+        .lb-row .lb-rank {
+          display: none;
+        }
+      }
+
+      /* ─── ANIMATIONS ─────────────────────────────────── */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">鬼滅 KimetsuBot</a>
+      <ul class="nav-links">
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#ranks">Ranks</a></li>
+        <li><a href="#leaderboard">Leaderboard</a></li>
+      </ul>
+      <span class="nav-badge">WhatsApp RP</span>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+
+      <!-- Floating kanji -->
+      <div
+        class="kanji-float"
+        style="
+          left: 5%;
+          top: 80%;
+          animation-duration: 18s;
+          animation-delay: -5s;
+        "
+      >
+        鬼滅の刃
+      </div>
+      <div
+        class="kanji-float"
+        style="
+          left: 75%;
+          top: 90%;
+          animation-duration: 22s;
+          animation-delay: -12s;
+          font-size: 4rem;
+        "
+      >
+        炎
+      </div>
+      <div
+        class="kanji-float"
+        style="
+          left: 40%;
+          top: 85%;
+          animation-duration: 26s;
+          animation-delay: -8s;
+          font-size: 3rem;
+        "
+      >
+        水
+      </div>
+      <div
+        class="kanji-float"
+        style="
+          left: 88%;
+          top: 95%;
+          animation-duration: 20s;
+          animation-delay: -2s;
+          font-size: 5rem;
+        "
+      >
+        雷
+      </div>
+
+      <!-- Flame particles -->
+      <div class="flames" id="flames"></div>
+
+      <div class="hero-content">
+        <div class="corps-seal">⚔️</div>
+        <p class="hero-kana">鬼殺隊 — 正式参加</p>
+        <h1 class="hero-title">Kimetsu RP</h1>
+        <p class="hero-subtitle">Demon Slayer Corps — WhatsApp Roleplay</p>
+        <div class="hero-divider"></div>
+        <p class="hero-desc">
+          Join the Corps. Register your character. Train your breathing
+          technique. Battle demons — and other Slayers.
+        </p>
+        <div class="hero-btns">
+          <a href="#commands" class="btn btn-primary">⚔️ View Commands</a>
+          <a href="#rules" class="btn btn-secondary">📜 Read the Rules</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>Scroll</span>
+        <span>▼</span>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section id="rules">
+      <div class="section-header fade-in">
+        <span class="section-kana">規則</span>
+        <h2 class="section-title">Corps Regulations</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card fade-in">
+          <div class="rule-icon">🧑</div>
+          <div class="rule-num">Rule 01</div>
+          <div class="rule-title">Character Names Only</div>
+          <p class="rule-desc">
+            Your display name in this group must be your registered character
+            name. Admins will remind or remove anyone not following this.
+          </p>
+        </div>
+        <div class="rule-card fade-in">
+          <div class="rule-icon">⚔️</div>
+          <div class="rule-num">Rule 02</div>
+          <div class="rule-title">Registration Required</div>
+          <p class="rule-desc">
+            You must register your character with the bot before participating
+            in any RP activity. Use <em>.register</em> to claim your character.
+          </p>
+        </div>
+        <div class="rule-card fade-in">
+          <div class="rule-icon">🚫</div>
+          <div class="rule-num">Rule 03</div>
+          <div class="rule-title">No Duplicate Characters</div>
+          <p class="rule-desc">
+            Only one person per main character. The bot will automatically block
+            duplicate registrations.
+          </p>
+        </div>
+        <div class="rule-card fade-in">
+          <div class="rule-icon">🎭</div>
+          <div class="rule-num">Rule 04</div>
+          <div class="rule-title">Stay In-Character</div>
+          <p class="rule-desc">
+            Use RP-style messages for battles, conversations, and missions.
+            Out-of-character chat should be in [brackets] or separate threads.
+          </p>
+        </div>
+        <div class="rule-card fade-in">
+          <div class="rule-icon">🤝</div>
+          <div class="rule-num">Rule 05</div>
+          <div class="rule-title">Respect All Members</div>
+          <p class="rule-desc">
+            No harassment, bullying, or trolling. No controlling other players'
+            characters without consent.
+          </p>
+        </div>
+        <div class="rule-card fade-in">
+          <div class="rule-icon">⚖️</div>
+          <div class="rule-num">Rule 06</div>
+          <div class="rule-title">No God-Mode Characters</div>
+          <p class="rule-desc">
+            Don't make your character overpowered. Follow Breath Styles, Ranks,
+            and lore limits. Power must be earned through gameplay.
+          </p>
+        </div>
+        <div class="rule-card fade-in">
+          <div class="rule-icon">🛡️</div>
+          <div class="rule-num">Rule 07</div>
+          <div class="rule-title">Admin Powers</div>
+          <p class="rule-desc">
+            Admins can rename members, remove characters who break the rules,
+            and manage RP events. Admin decisions are final.
+          </p>
+        </div>
+        <div class="rule-card fade-in">
+          <div class="rule-icon">📜</div>
+          <div class="rule-num">Rule 08</div>
+          <div class="rule-title">Lore Accuracy</div>
+          <p class="rule-desc">
+            Respect the Demon Slayer universe. Breath Styles must follow their
+            lore origins. Original characters welcome, but keep them grounded.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMANDS -->
+    <section id="commands">
+      <div class="section-header fade-in">
+        <span class="section-kana">命令</span>
+        <h2 class="section-title">Bot Commands</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="cmd-groups">
+        <div class="cmd-group fade-in">
+          <div class="cmd-group-title">🧑 Character</div>
+          <div class="cmd-item">
+            <div class="cmd-name">
+              .register &lt;Name&gt; &lt;BreathStyle&gt;
+            </div>
+            <div class="cmd-desc">
+              Register your character and claim your breath style.
+            </div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.profile</div>
+            <div class="cmd-desc">
+              View your full character card — rank, stats, XP and battle record.
+            </div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.profile &lt;Name&gt;</div>
+            <div class="cmd-desc">View another player's character profile.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.list</div>
+            <div class="cmd-desc">
+              See all registered Slayers ranked by tier and level.
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd-group fade-in">
+          <div class="cmd-group-title">⚔️ Battle</div>
+          <div class="cmd-item">
+            <div class="cmd-name">.battle &lt;Name&gt;</div>
+            <div class="cmd-desc">Challenge another Slayer to a PvP duel.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.accept</div>
+            <div class="cmd-desc">Accept an incoming battle challenge.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.attack</div>
+            <div class="cmd-desc">
+              Strike during your battle turn. Moves are chosen dynamically.
+            </div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.flee</div>
+            <div class="cmd-desc">Escape the battle at a cost. Costs XP.</div>
+          </div>
+        </div>
+
+        <div class="cmd-group fade-in">
+          <div class="cmd-group-title">📜 Missions</div>
+          <div class="cmd-item">
+            <div class="cmd-name">.mission</div>
+            <div class="cmd-desc">
+              Browse available missions for your current rank.
+            </div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.mission &lt;number&gt;</div>
+            <div class="cmd-desc">
+              Depart on a mission. Returns after a timed period.
+            </div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.claim</div>
+            <div class="cmd-desc">
+              Collect XP and coins once your mission is complete.
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd-group fade-in">
+          <div class="cmd-group-title">🛡️ Admin Only</div>
+          <div class="cmd-item">
+            <div class="cmd-name">.ban &lt;Name&gt; [reason]</div>
+            <div class="cmd-desc">Ban a character from the RP.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.unban &lt;Name&gt;</div>
+            <div class="cmd-desc">Lift a ban from a character.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.kick &lt;Name&gt;</div>
+            <div class="cmd-desc">Remove a player from the group.</div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.setrank &lt;Name&gt; &lt;Rank&gt;</div>
+            <div class="cmd-desc">
+              Override a player's rank. Useful for story events.
+            </div>
+          </div>
+          <div class="cmd-item">
+            <div class="cmd-name">.removechar &lt;Name&gt;</div>
+            <div class="cmd-desc">
+              Permanently delete a registered character.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKS -->
+    <section id="ranks">
+      <div class="section-header fade-in">
+        <span class="section-kana">位階</span>
+        <h2 class="section-title">Slayer Ranks</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="ranks-table-wrap fade-in">
+        <table class="ranks-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Japanese</th>
+              <th>Level Required</th>
+              <th>Base HP</th>
+              <th>Base ATK</th>
+              <th>Tier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hashira</td>
+              <td>柱</td>
+              <td>50+</td>
+              <td>400</td>
+              <td>55</td>
+              <td><span class="rank-badge rank-hashira">Elite</span></td>
+            </tr>
+            <tr>
+              <td>Kinoe</td>
+              <td>甲</td>
+              <td>40</td>
+              <td>270</td>
+              <td>35</td>
+              <td><span class="rank-badge rank-high">High</span></td>
+            </tr>
+            <tr>
+              <td>Kinoto</td>
+              <td>乙</td>
+              <td>35</td>
+              <td>240</td>
+              <td>30</td>
+              <td><span class="rank-badge rank-high">High</span></td>
+            </tr>
+            <tr>
+              <td>Hinoe</td>
+              <td>丙</td>
+              <td>30</td>
+              <td>215</td>
+              <td>26</td>
+              <td><span class="rank-badge rank-mid">Mid</span></td>
+            </tr>
+            <tr>
+              <td>Hinoto</td>
+              <td>丁</td>
+              <td>25</td>
+              <td>190</td>
+              <td>23</td>
+              <td><span class="rank-badge rank-mid">Mid</span></td>
+            </tr>
+            <tr>
+              <td>Tsuchinoe</td>
+              <td>戊</td>
+              <td>20</td>
+              <td>170</td>
+              <td>20</td>
+              <td><span class="rank-badge rank-mid">Mid</span></td>
+            </tr>
+            <tr>
+              <td>Tsuchinoto</td>
+              <td>己</td>
+              <td>15</td>
+              <td>150</td>
+              <td>18</td>
+              <td><span class="rank-badge rank-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>Kanoe</td>
+              <td>庚</td>
+              <td>10</td>
+              <td>135</td>
+              <td>16</td>
+              <td><span class="rank-badge rank-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>Kanoto</td>
+              <td>辛</td>
+              <td>7</td>
+              <td>120</td>
+              <td>14</td>
+              <td><span class="rank-badge rank-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>Mizunoe</td>
+              <td>壬</td>
+              <td>4</td>
+              <td>110</td>
+              <td>12</td>
+              <td><span class="rank-badge rank-low">Low</span></td>
+            </tr>
+            <tr>
+              <td>Mizunoto</td>
+              <td>癸</td>
+              <td>1</td>
+              <td>100</td>
+              <td>10</td>
+              <td><span class="rank-badge rank-low">Recruit</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboard">
+      <div class="section-header fade-in">
+        <span class="section-kana">番付</span>
+        <h2 class="section-title">Leaderboard</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div id="leaderboardTable" class="leaderboard-table-wrap fade-in">
+        <div class="lb-row header">
+          <div>#</div>
+          <div>Slayer</div>
+          <div>Rank / Level</div>
+          <div style="text-align: right">Wins</div>
+          <div style="text-align: right">Missions</div>
+        </div>
+
+        <!-- Sample data — replace with Firebase live data -->
+        <div class="lb-row">
+          <div class="lb-pos gold-pos">🥇</div>
+          <div class="lb-name">Tanjiro <small>Breath of Water</small></div>
+          <div class="lb-rank">
+            <span class="rank-badge rank-hashira">Hashira Lv.52</span>
+          </div>
+          <div class="lb-stat">34</div>
+          <div class="lb-stat">18</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-pos silver-pos">🥈</div>
+          <div class="lb-name">Zenitsu <small>Breath of Thunder</small></div>
+          <div class="lb-rank">
+            <span class="rank-badge rank-high">Kinoe Lv.42</span>
+          </div>
+          <div class="lb-stat">27</div>
+          <div class="lb-stat">15</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-pos bronze-pos">🥉</div>
+          <div class="lb-name">Inosuke <small>Breath of Beast</small></div>
+          <div class="lb-rank">
+            <span class="rank-badge rank-high">Kinoto Lv.38</span>
+          </div>
+          <div class="lb-stat">21</div>
+          <div class="lb-stat">12</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-pos">4</div>
+          <div class="lb-name">Nezuko <small>Original Breath</small></div>
+          <div class="lb-rank">
+            <span class="rank-badge rank-mid">Hinoe Lv.31</span>
+          </div>
+          <div class="lb-stat">15</div>
+          <div class="lb-stat">10</div>
+        </div>
+        <div class="lb-row">
+          <div class="lb-pos">5</div>
+          <div class="lb-name">Kanao <small>Breath of Flower</small></div>
+          <div class="lb-rank">
+            <span class="rank-badge rank-mid">Hinoto Lv.26</span>
+          </div>
+          <div class="lb-stat">11</div>
+          <div class="lb-stat">9</div>
+        </div>
+
+        <p
+          style="
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--fog);
+            font-style: italic;
+            font-size: 0.85rem;
+          "
+        >
+          _Leaderboard data is pulled from Firebase. Connect your instance to
+          display live rankings._
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-kana">鬼滅の刃</span>
+      <div class="footer-logo">KimetsuBot</div>
+      <p class="footer-copy">
+        Demon Slayer Corps WhatsApp RP Bot &mdash; Fan-made, not affiliated with
+        Koyoharu Gotouge or any official entity.
+      </p>
+    </footer>
+
+    <script>
+      // ── Flame particles ──────────────────────────────
+      const flamesEl = document.getElementById("flames");
+      const colors = ["#C0272D", "#E8521A", "#F5A623", "#8B0000", "#FF6B35"];
+      for (let i = 0; i < 40; i++) {
+        const f = document.createElement("div");
+        f.className = "flame";
+        const size = 2 + Math.random() * 5;
+        f.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${size}px;
+      height: ${20 + Math.random() * 60}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-duration: ${2 + Math.random() * 4}s;
+      animation-delay: ${-Math.random() * 5}s;
+      filter: blur(${Math.random() * 2}px);
+    `;
+        flamesEl.appendChild(f);
+      }
+
+      // ── Scroll fade-in ──────────────────────────────
+      const faders = document.querySelectorAll(".fade-in");
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      );
+      faders.forEach((el) => obs.observe(el));
+
+      // ── Nav scroll effect ──────────────────────────
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector("nav");
+        nav.style.background =
+          window.scrollY > 50 ? "rgba(13,10,8,0.97)" : "rgba(13,10,8,0.85)";
+      });
+    </script>
+
+    <script type="module">
+      // ── Firestore leaderboard (optional) ───────────────────────────────────
+      // 1) In Firebase console, add a Web App (Project Settings → Add App → Web)
+      // 2) Copy the web config values and paste them in the firebaseConfig below.
+      // 3) Serve this folder over HTTP (e.g., `npx serve .`) and open in browser.
+
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        query,
+        orderBy,
+        limit,
+        getDocs,
+      } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBmyiHYhBi5ZZfQCtN--Hcq892pJB1oLbk",
+        authDomain: "demon-slayer-rp-bot.firebaseapp.com",
+        projectId: "demon-slayer-rp-bot",
+        storageBucket: "demon-slayer-rp-bot.firebasestorage.app",
+        messagingSenderId: "568257742116",
+        appId: "1:568257742116:web:42e9c74fc731a54b0d5fb1",
+        measurementId: "G-E0658HGJQZ"
+      };
+
+
+      const isConfigFilled =
+        firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+
+      if (!isConfigFilled) {
+        return;
+      }
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      async function renderLeaderboard() {
+        const container = document.getElementById("leaderboardTable");
+        if (!container) return;
+
+        const header = `
+          <div class="lb-row header">
+            <div>#</div>
+            <div>Slayer</div>
+            <div>Rank / Level</div>
+            <div style="text-align:right">Wins</div>
+            <div style="text-align:right">Missions</div>
+          </div>
+        `;
+
+        try {
+          const q = query(
+            collection(db, "characters"),
+            orderBy("wins", "desc"),
+            limit(10),
+          );
+          const snap = await getDocs(q);
+
+          const rows = snap.docs.map((doc, idx) => {
+            const data = doc.data();
+            const name = data.displayName || data.name || "Unknown";
+            const rank = data.rank || "Unknown";
+            const level = data.level || 1;
+            const wins = data.wins ?? 0;
+            const missions = data.missionsCompleted ?? 0;
+            return `
+              <div class="lb-row">
+                <div class="lb-pos">${idx + 1}</div>
+                <div class="lb-name">${escapeHtml(name)}</div>
+                <div class="lb-rank"><span class="rank-badge rank-high">${escapeHtml(
+                  rank,
+                )} Lv.${level}</span></div>
+                <div class="lb-stat">${wins}</div>
+                <div class="lb-stat">${missions}</div>
+              </div>
+            `;
+          });
+
+          container.innerHTML = header + rows.join("");
+        } catch (err) {
+          console.error("Failed to load leaderboard data:", err);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      renderLeaderboard();
+    </script>
+  </body>
+</html>

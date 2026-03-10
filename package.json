@@ -1,0 +1,25 @@
+{
+  "name": "kimetsu-rp-bot",
+  "version": "1.0.0",
+  "description": "Demon Slayer WhatsApp RP Bot powered by Baileys + Firebase",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "web": "npx serve ."
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^6.7.5",
+    "firebase": "^12.10.0",
+    "firebase-admin": "^12.0.0",
+    "pino": "^8.18.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
